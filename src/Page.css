@@ -1,0 +1,33 @@
+.page3 {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(to right, #ffdde1, #ee9ca7);
+}
+
+.sorry-title {
+  font-size: 40px;
+  color: #ff1493;
+  margin-bottom: 20px;
+}
+
+.typing {
+  font-size: 24px;
+  color: #333;
+  min-height: 30px;
+}
+
+/* blinking cursor */
+.cursor {
+  display: inline-block;
+  margin-left: 5px;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+  100% { opacity: 1; }
+}
