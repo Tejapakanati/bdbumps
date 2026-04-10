@@ -1,5 +1,0 @@
-{
-  "buildCommand": "cd frontend/birthday && npm run build",
-  "outputDirectory": "frontend/birthday/build",
-  "installCommand": "cd frontend/birthday && npm install"
-}
