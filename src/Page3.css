@@ -15,7 +15,7 @@
 
 .typing {
   font-size: 24px;
-  color: #333;
+  color: #cb0f0f;
   min-height: 30px;
 }
 
@@ -56,7 +56,7 @@
   object-fit: cover;
 
   border-radius: 15px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 10px 30px rgba(71, 222, 54, 0.4);
 }
 
 .video-player {
@@ -67,6 +67,29 @@
   
 }
 
+.next-btn {
+  padding: 12px 24px;
+  font-size: 16px;
+  border: none;
+  border-radius: 25px;
+  background: #ff4d88;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* ✨ Hover effect */
+.next-btn:hover {
+  background: #ff1f6d;
+  transform: scale(1.08);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+}
+
+/* Click effect (optional) */
+.next-btn:active {
+  transform: scale(0.95);
+}
 /* 🎯 Aunty + Uncle (face focus) 
 
 /* 🎯 Other videos */

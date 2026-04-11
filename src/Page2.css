@@ -194,7 +194,8 @@ button:hover {
   display: flex;
   justify-content: center;
   align-items: center;
-  margin-top: 20px; /* moves down */
+  margin-top: 40px; 
+  margin-bottom: 40px;/* moves down */
 }
 
 .curtain-img {
@@ -393,3 +394,27 @@ button:hover {
 }
 
 /* photo frames  */
+
+.next-btn {
+  padding: 12px 24px;
+  font-size: 16px;
+  border: none;
+  border-radius: 25px;
+  background: #ff4d88;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* ✨ Hover effect */
+.next-btn:hover {
+  background: #ff1f6d;
+  transform: scale(1.02);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+}
+
+/* Click effect (optional) */
+.next-btn:active {
+  transform: scale(0.95);
+}

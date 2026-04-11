@@ -78,7 +78,7 @@ function Page2({ onNext }) {
             />
 
             <button
-              className="romantic-btn"
+              className="next-btn"
               onClick={() => {
                 setDecorated(true);
                 setShowPhotos(false);
@@ -102,7 +102,7 @@ function Page2({ onNext }) {
       {decorated && !cakeAdded && (
         <div className="center-container">
           <button
-            className="romantic-btn"
+            className="next-btn"
             onClick={() => setCakeAdded(true)}
           >
             ClickMe
@@ -120,7 +120,7 @@ function Page2({ onNext }) {
       {/* 🎁 NEXT */}
       {cakeAdded && (
         <div className="center-container">
-          <button className="romantic-btn" onClick={onNext}>
+          <button className="next-btn" onClick={onNext}>
             ClickMe I Will show you surprise 🎁
           </button>
         </div>

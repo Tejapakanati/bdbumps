@@ -64,7 +64,7 @@ function Page3({ onNext }) {
       {/* 🎁 NEXT BUTTON (ONLY AFTER ALL VIDEOS) */}
       {videosDone && (
         <button className="next-btn" onClick={onNext}>
-          Move to Next Page 💖
+          ClickMe 💖
         </button>
       )}
 
