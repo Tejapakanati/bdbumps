@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import "./Page1.css";
 
-function Page1({ setPage, startMusic }) {  // ← Added startMusic as prop
+function Page1({ setPage }) {
   const [progress, setProgress] = useState(0);
   const [message, setMessage] = useState("");
 
@@ -31,13 +31,10 @@ function Page1({ setPage, startMusic }) {  // ← Added startMusic as prop
     }
   }, [progress]);
 
-  // 🎯 Handle click - Start music THEN change page
+  // 🎯 page change only
   const handleClick = () => {
     if (progress === 100) {
-      startMusic();  // ← Start music first
-      setTimeout(() => {
-        setPage(2);  // ← Small delay to ensure music starts
-      }, 100);
+      setPage(2);
     }
   };
 
