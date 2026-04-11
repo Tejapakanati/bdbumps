@@ -1,57 +1,76 @@
+
+/* PAGE BACKGROUND */
 .letter-page {
   height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
   background: radial-gradient(circle, #85777c, #bbe7cc);
-  color: white;
   font-family: Arial, sans-serif;
 }
 
-/* Envelope */
+/* CONTAINER */
+.container {
+  display: flex;
+  flex-direction: column;   /* ⭐ important fix */
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ENVELOPE */
 .envelope {
   position: relative;
-  font-size: 40px; /* envelope size */
+  font-size: 40px;
   display: flex;
   justify-content: center;
   align-items: center;
   cursor: pointer;
+  transition: 0.3s ease;
 }
 
+/* SMALLER ICONS */
 .heart {
-  font-size: 500px;
+  font-size: 120px;
 }
 
 .handshake {
   position: absolute;
-  font-size: 250px;
+  font-size: 60px;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
 }
+
+/* TEXT BELOW ENVELOPE */
 .text {
-  color: #0e0d0d;          /* text color */
-  font-family: "Poppins", sans-serif;  /* font */
+  color: #2b9ed7;
+  font-family: "Poppins", sans-serif;
   font-size: 16px;
   font-weight: 600;
   text-align: center;
-  cursor: pointer;
-  margin-top: -10px;
+  margin-top: 10px;
 }
 
-
-.envelope:hover {
-  transform: scale(1.05);
-}
-
-/* Letter Box */
+/* LETTER BOX */
 .letter-box {
   width: 60%;
-  background: white;
-  color: black;
-  padding: 40px;
-  border-radius: 20px;
+  max-width: 700px;
+  min-height: 60vh;
+
+  background: rgb(227, 95, 95);
+  color: rgb(89, 194, 210);
+
+  padding: 40px 30px;
+  border-radius: 25px;
+
   text-align: center;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;   /* ⭐ center vertically */
+  align-items: center;
+
   animation: open 0.6s ease;
   box-shadow: 0 10px 40px rgba(0,0,0,0.4);
 }
@@ -67,33 +86,23 @@
   }
 }
 
+/* TITLE */
 .title {
-  color: #ff4d6d;
+  color: #624c50;
   font-size: 32px;
   margin-bottom: 20px;
 }
 
+/* LETTER TEXT */
 .letter-text {
   font-size: 18px;
   line-height: 1.6;
+   font-weight: bold
 }
 
-.open-btn {
-  margin-top: 20px;
-  padding: 10px 20px;
-  border: none;
-  background: #ff4d6d;
-  color: white;
-  border-radius: 20px;
-  cursor: pointer;
-}
-
-.open-btn:hover {
-  background: #ff1e4d;
-}
-
+/* BLINK CURSOR */
 .cursor {
-  animation: blink 2s infinite;
+  animation: blink 1s infinite;
 }
 
 @keyframes blink {
@@ -101,3 +110,40 @@
   50% { opacity: 0; }
   100% { opacity: 1; }
 }
+
+/* BUTTON (reuse) */
+.romantic-btn {
+  margin-top: 20px;
+  padding: 10px 20px;
+  border: none;
+  background: #ff4d6d;
+  color: white;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.romantic-btn:hover {
+  background: #ff1e4d;
+}
+
+/* text alignment */
+
+/* CENTER "DEAR" */
+.dear {
+  text-align: center;
+  font-size: 28px;
+  color: #ff4d6d;
+  margin-bottom: 10px;
+  letter-spacing: 2px;
+}
+
+/* CENTER LETTER TEXT */
+.letter-text {
+  white-space: pre-line;
+  text-align: center;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+/* text alignment */

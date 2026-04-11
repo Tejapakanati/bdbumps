@@ -1,9 +1,12 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import "./Page1.css";
 
 function Page1({ setPage }) {
   const [progress, setProgress] = useState(0);
   const [message, setMessage] = useState("");
+
+  // 🎵 audio reference (public folder)
+  const audioRef = useRef(null);
 
   // ⏳ loader
   useEffect(() => {
@@ -13,6 +16,28 @@ function Page1({ setPage }) {
       }, 40);
 
       return () => clearTimeout(timer);
+    }
+  }, [progress]);
+
+  // 🎵 initialize audio once
+  useEffect(() => {
+    audioRef.current = new Audio("/bg-music.mp3");
+    audioRef.current.loop = false;
+  }, []);
+
+  // 🎵 control music based on progress
+  useEffect(() => {
+    if (!audioRef.current) return;
+
+    if (progress > 0 && progress < 100) {
+      audioRef.current.play().catch(() => {
+        // autoplay blocked, will play on user click
+      });
+    }
+
+    if (progress === 100) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
     }
   }, [progress]);
 
@@ -31,8 +56,11 @@ function Page1({ setPage }) {
     }
   }, [progress]);
 
-  // 🎯 page change only
+  // 🎯 page change + fallback audio play
   const handleClick = () => {
+    // fallback for autoplay restriction
+    audioRef.current?.play().catch(() => {});
+
     if (progress === 100) {
       setPage(2);
     }
@@ -40,20 +68,27 @@ function Page1({ setPage }) {
 
   return (
     <div className="page1" onClick={handleClick}>
-      <h2 className="message">{message}</h2>
+      {/* 🌌 Background Effects */}
+      <div className="stars"></div>
+      <div className="particles"></div>
 
-      <div className="percentage">{progress}%</div>
+      {/* 💖 Content */}
+      <div className="content">
+        <h2 className="message">{message}</h2>
 
-      <div className="progress-bar">
-        <div
-          className="progress-fill"
-          style={{
-            width: `${progress}%`,
-            background: `linear-gradient(to right, #c084fc, ${
-              progress > 70 ? "#ff6b6b" : "#f472b6"
-            })`,
-          }}
-        />
+        <div className="percentage">{progress}%</div>
+
+        <div className="progress-bar">
+          <div
+            className="progress-fill"
+            style={{
+              width: `${progress}%`,
+              background: `linear-gradient(to right, #c084fc, ${
+                progress > 70 ? "#ff6b6b" : "#f472b6"
+              })`,
+            }}
+          />
+        </div>
       </div>
     </div>
   );

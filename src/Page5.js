@@ -1,18 +1,52 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import "./Page5.css";
 
-const fullText = `Today is not just a special day… it’s the day someone truly amazing came into this world.
+const fullText = `
+Dear
+You carry a kind of sweetness that doesn't shout for attention.
+It simply exists, quietly touching every person lucky enough to be in your orbit.
 
-I hope your life becomes full of happiness, success, and love.
-You deserve all the best moments in the world 🎂✨
+The way you care,
+The way you show up,
+The way you make others feel seen without even trying — that is not ordinary.
+That is a rare and beautiful thing.
 
-Always smile, always shine 💫`;
+You deserve celebrations that match your soul — big, bright, and full of love.
+
+Happy Birthday. Keep shining, always. 💫
+`;
 
 function LetterPage({ onNext }) {
   const [open, setOpen] = useState(false);
   const [text, setText] = useState("");
+  const [typingDone, setTypingDone] = useState(false);
 
+  const audioRef = useRef(null);
+
+  // 🎵 MUSIC (START ONLY WHEN LETTER OPENS)
   useEffect(() => {
+    if (!open) return;
+
+    const audio = new Audio("/darling.mp3"); // 👉 put file in /public
+    audio.loop = true;
+    audio.volume = 0.6;
+
+    audioRef.current = audio;
+
+    audio.play().catch(() => {
+      console.log("Autoplay blocked - waiting for user interaction");
+    });
+
+    return () => {
+      audio.pause();
+      audio.currentTime = 0;
+    };
+  }, [open]);
+
+  // ✍️ TYPEWRITER EFFECT
+  useEffect(() => {
+    if (!open) return;
+
     let i = 0;
 
     const interval = setInterval(() => {
@@ -21,24 +55,27 @@ function LetterPage({ onNext }) {
 
       if (i === fullText.length) {
         clearInterval(interval);
+        setTypingDone(true);
       }
     }, 50);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [open]);
 
   return (
     <div className="letter-page">
 
       {!open ? (
         <div className="container">
-          <div className="card">
-            <div className="envelope" onClick={() => setOpen(true)}>
-              <span className="heart">💌</span>
-              <span className="handshake">🤝</span>
-            </div>
-            <p className="text">Tap to open your letter</p>
+
+          {/* 💌 Envelope */}
+          <div className="envelope" onClick={() => setOpen(true)}>
+            <span className="heart">💌</span>
+            <span className="handshake">🤝</span>
           </div>
+
+          <p className="text">Tap to open your letter</p>
+
         </div>
       ) : (
         <div className="letter-box">
@@ -47,9 +84,10 @@ function LetterPage({ onNext }) {
 
           <p className="letter-text">
             {text}
-            <span className="cursor">|</span>
+            {!typingDone && <span className="cursor">|</span>}
           </p>
-          {text.length === fullText.length && (
+
+          {typingDone && (
             <button className="romantic-btn" onClick={onNext}>
               Next Surprise 💖
             </button>

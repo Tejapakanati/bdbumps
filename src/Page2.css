@@ -15,25 +15,29 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  position: relative;
+  z-index: 10; /* 👈 ABOVE photos */
+
 }
 
 /* Button style */
 .romantic-btn {
   font-family: "Lucida Console", "Courier New", monospace;
-  font-size: 10px;
-  padding: 5px 10px;
-  border: none;
-  border-radius: 40px;
-  cursor: pointer;
-  color: rgb(243, 97, 6);
+
+  /* 👇 CHANGE BUTTON SIZE HERE */
+  font-size: 12px;        /* ⬅️ TEXT SIZE (increase/decrease this) */
+  padding: 5px 5px;      /* ⬅️ BUTTON SIZE (height + width control) */
+  width: 200px; 
   border: 2px solid white;
+  border-radius: 20px;
+  cursor: pointer;
+
+  color: rgb(241, 39, 13);
   background: transparent;
-  
-  /* Glow effect */
+
   box-shadow: 0 0 15px rgba(212, 26, 60, 0.21),
               0 0 30px rgba(176, 32, 63, 0.4);
 
-  /* Smooth animation */
   transition: all 0.3s ease;
   animation: pulseGlow 2s infinite;
 }
@@ -41,7 +45,7 @@
 /* Hover gesture */
 .romantic-btn:hover {
   transform: scale(1.1);
-  box-shadow: 0 0 25px rgba(237, 120, 142, 0.9),
+  box-shadow: 0 0 25px rgba(199, 15, 48, 0.9),
               0 0 50px rgba(224, 130, 147, 0.7);
 }
 
@@ -123,7 +127,7 @@
 /* BUTTON STYLE */
 button {
   margin-top: 20px;
-  padding: 10px 20px;
+  padding: 5px 5px;
   border: none;
   border-radius: 20px;
   background: #ff69b4;
@@ -136,7 +140,7 @@ button {
 
 button:hover {
   transform: scale(1.1);
-  background: #ff1493;
+  background: #e2c0d2;
 }
 
 /* DECORATIONS */
@@ -288,6 +292,110 @@ button:hover {
     letter-spacing: 10px;
   }
 }
-/* dolby animation */
+/* panda animation */
+/* wrapper to stack panda + button */
+.panda-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
 
-/* decorate button animation */
+/* 🐼 panda sitting on button */
+.panda-img {
+  width: 90px;
+  height: auto;
+  margin-bottom: -20px;  /* 👈 makes panda sit on button */
+  z-index: 2;
+  animation: none;
+}
+
+/* button stays under panda */
+.panda-wrapper .romantic-btn {
+  position: relative;
+  z-index: 1;
+}
+
+/* 🐼 cute bounce animation */
+@keyframes pandaBounce {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0); }
+}
+/* panda animation */
+
+/* panda conatiner */
+.panda-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 15px;   /* space between panda and button */
+}
+
+/* panda styling */
+.panda-img {
+  width: 180px;
+  height: auto;
+  object-fit: contain;
+
+  animation: none;
+}
+
+/* soft floating animation */
+@keyframes floatPanda {
+  0%   { transform: translateY(0px); }
+  50%  { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+/* panda conatiner */
+
+/* photo frames  */
+.cinematic-scene {
+  position: fixed;
+  inset: 0;
+  background: white;
+  overflow: hidden;
+  z-index: 0; /* 👈 lowest layer */
+  pointer-events: none; /* 👈 IMPORTANT so it never blocks clicks */
+}
+
+.center-frame {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 220px;
+  height: 300px;
+  background: #d9d9d9;
+  border-radius: 10px;
+}
+
+.photo {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  background: black;
+  border-radius: 6px;
+  animation: float 3.5s ease-in-out infinite;
+}
+
+.photo::before {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 40px;
+  background: #111;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+@keyframes float {
+  0% { transform: translateY(0px) rotate(-2deg); }
+  50% { transform: translateY(-15px) rotate(2deg); }
+  100% { transform: translateY(0px) rotate(-2deg); }
+}
+
+/* photo frames  */

@@ -1,74 +1,156 @@
+/* 🔥 Reset */
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* 🌌 Main Page */
 .page1 {
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-
-  background-image: url("/public/images/bg.jpg");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-
-  color: white;
-  cursor: pointer;
+  min-height: 100vh;
+   margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  width: 100%;
   position: relative;
   overflow: hidden;
-}
 
-/* Gradient overlay */
-.page1::before {
-  content: "";
-  position: absolute;
-  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
   background: linear-gradient(
     135deg,
-    rgba(192, 132, 252, 0.65),
-    rgba(124, 58, 237, 0.65)
+    #1a0033,
+    #5b2cff,
+    #ff4fd8,
+    #0a0a2a
   );
-  z-index: 0;
+
+  color: white;
+  font-family: sans-serif;
+  cursor: pointer;
 }
 
-.page1 > * {
+/* 💖 Content */
+.content {
   position: relative;
-  z-index: 1;
+  z-index: 10;
+  text-align: center;
 }
 
-/* Message text */
+/* 💬 Message */
 .message {
-  font-size: 28px;
-  text-align: center;
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+/* 🔢 Percentage */
+.percentage {
+  font-size: 2rem;
+  font-weight: bold;
   margin-bottom: 20px;
 }
 
-/* Percentage */
-.percentage {
-  font-size: 22px;
-  font-weight: bold;
-  margin-bottom: 15px;
-}
-
-/* Progress bar container */
+/* 📊 Progress Bar */
 .progress-bar {
   width: 80%;
   max-width: 400px;
-  height: 10px;
-  background: rgba(255, 255, 255, 0.25);
-  border-radius: 20px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
   overflow: hidden;
+  margin: auto;
 }
 
-/* Progress fill */
 .progress-fill {
   height: 100%;
-  border-radius: 20px;
-  transition: width 0.3s ease;
+  border-radius: 10px;
+  transition: width 0.2s ease;
 }
 
-/* Removed completely:
-   ❌ floating-note
-   ❌ floating-bar
-   ❌ music-icon
-   ❌ bar-section
-   ❌ animations for audio
-*/
+/* 🌟 STARS */
+.stars::before,
+.stars::after {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background-image: radial-gradient(white 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: moveStars 60s linear infinite;
+  opacity: 0.4;
+}
+
+.stars::after {
+  opacity: 0.2;
+  animation-duration: 120s;
+}
+
+/* ✨ PARTICLES */
+.particles::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(rgba(255,255,255,0.8) 2px, transparent 2px);
+  background-size: 80px 80px;
+  animation: floatParticles 10s linear infinite;
+  opacity: 0.3;
+}
+
+/* 🌟 Floating Orbs */
+.page1::before,
+.page1::after {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(255,255,255,0.25), transparent 60%);
+  border-radius: 50%;
+  animation: floatOrbs 8s infinite ease-in-out;
+  filter: blur(10px);
+  z-index: 1;
+}
+
+.page1::before {
+  top: 10%;
+  left: 10%;
+}
+
+.page1::after {
+  bottom: 10%;
+  right: 10%;
+  animation-delay: 3s;
+}
+
+/* 🎬 Animations */
+@keyframes moveStars {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-100px);
+  }
+}
+
+@keyframes floatParticles {
+  0% {
+    transform: translateY(100px);
+  }
+  100% {
+    transform: translateY(-100px);
+  }
+}
+
+@keyframes floatOrbs {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(-30px) scale(1.2);
+    opacity: 0.8;
+  }
+}

@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import "./Page4.css";
 
 function Page3({ onNext }) {
@@ -16,8 +16,33 @@ function Page3({ onNext }) {
   const [text, setText] = useState("");
   const [charIndex, setCharIndex] = useState(0);
   const [completedQuotes, setCompletedQuotes] = useState([]);
+  const [finished, setFinished] = useState(false);
+  const [showBirthday, setShowBirthday] = useState(false);
 
+  const audioRef = useRef(null);
+
+  // 🎵 MUSIC START
   useEffect(() => {
+    const audio = new Audio("/sorry.mp3");
+    audio.loop = true;
+    audio.volume = 0.6;
+
+    audioRef.current = audio;
+
+    audio.play().catch(() => {
+      console.log("Autoplay blocked");
+    });
+
+    return () => {
+      audio.pause();
+      audio.currentTime = 0;
+    };
+  }, []);
+
+  // ✍️ TYPEWRITER
+  useEffect(() => {
+    if (finished) return;
+
     if (quoteIndex < quotes.length) {
       if (charIndex < quotes[quoteIndex].length) {
         const timer = setTimeout(() => {
@@ -37,25 +62,56 @@ function Page3({ onNext }) {
         return () => clearTimeout(timer);
       }
     }
-  }, [charIndex, quoteIndex, quotes]);
+
+    // ✅ LAST QUOTE FINISHED
+    if (quoteIndex === quotes.length) {
+      setFinished(true);
+
+      const timer = setTimeout(() => {
+        setShowBirthday(true);
+
+        // 🎵 STOP MUSIC AFTER 15 SEC
+        if (audioRef.current) {
+          audioRef.current.pause();
+          audioRef.current.currentTime = 0;
+        }
+
+        // optional: auto next page
+        // onNext?.();
+
+      }, 15000); // 15 seconds
+
+      return () => clearTimeout(timer);
+    }
+  }, [charIndex, quoteIndex, quotes, finished]);
 
   return (
     <div className="page3">
-      <div className="sorry-container">
-        <h1 className="sorry-title">I’m Sorry 💖</h1>
 
-        {completedQuotes.map((q, i) => (
-          <p key={i} className="quote">{q}</p>
-        ))}
+      {/* 💖 AFTER COMPLETION SCREEN */}
+      {showBirthday ? (
+        <div className="birthday-screen">
+          <h1>💖 Happy Birthday 💖</h1>
+        </div>
+      ) : (
+        <div className="sorry-container">
 
-        {quoteIndex < quotes.length && (
-          <p className="typing">
-            {text}
-            <span className="cursor">|</span>
-          </p>
-        )}
+          <h1 className="sorry-title">I’m Sorry 💖</h1>
 
-      </div>
+          {completedQuotes.map((q, i) => (
+            <p key={i} className="quote">{q}</p>
+          ))}
+
+          {quoteIndex < quotes.length && (
+            <p className="typing">
+              {text}
+              <span className="cursor">|</span>
+            </p>
+          )}
+
+        </div>
+      )}
+
     </div>
   );
 }

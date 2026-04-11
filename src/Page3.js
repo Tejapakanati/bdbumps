@@ -1,60 +1,73 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import "./Page3.css";
 
 function Page3({ onNext }) {
   const videos = [
-    "/videos/v1.mp4",
-    "/videos/v2.mp4",
-    "/videos/v3.mp4",
-    "/videos/v4.mp4",
-    "/videos/v5.mp4",
-    "/videos/v6.mp4"
+    "/videos/aunty.mp4",
+    "/videos/uncle.mp4",
+    "/videos/raju.mp4",
+    "/videos/grandma.mp4",
+    "/videos/grandpa.mp4",
+    "/videos/akka.mp4",
+    "/videos/karthis.mp4"
   ];
 
-  const [currentVideo, setCurrentVideo] = useState(0);
-  const [allCompleted, setAllCompleted] = useState(false);
+  const [videoIndex, setVideoIndex] = useState(0);
+  const [videosDone, setVideosDone] = useState(false);
 
+  const audioRef = useRef(null);
+
+  // 🎵 MUSIC
+  useEffect(() => {
+    const audio = new Audio("/videos.mp3");
+    audio.loop = true;
+    audio.volume = 0.3;
+
+    audioRef.current = audio;
+
+    audio.play().catch(() => {
+      console.log("Audio blocked");
+    });
+
+    return () => {
+      audio.pause();
+      audio.currentTime = 0;
+    };
+  }, []);
+
+  // 🎬 NEXT VIDEO ON END
   const handleVideoEnd = () => {
-    if (currentVideo < videos.length - 1) {
-      setCurrentVideo((prev) => prev + 1);
+    if (videoIndex < videos.length - 1) {
+      setVideoIndex((prev) => prev + 1);
     } else {
-      setAllCompleted(true);
+      setVideosDone(true); // 🎯 SHOW BUTTON AFTER ALL VIDEOS
     }
   };
 
   return (
     <div className="page3">
-      <h1>💖 Special Wishes 💖</h1>
 
-      <video
-        key={currentVideo}
-        src={videos[currentVideo]}
-        autoPlay
-        controls
-        onEnded={handleVideoEnd}
-        className="video-player"
-      />
+      <h1 className="special-title">💖 Special Wishes 💖</h1>
 
-      {/* NORMAL NEXT BUTTON (AFTER COMPLETION) */}
-      {allCompleted && (
+      {/* 🎬 VIDEO PLAYER */}
+      <div className="video-container">
+        <video
+          key={videoIndex}
+          src={videos[videoIndex]}
+          autoPlay
+          controls
+          onEnded={handleVideoEnd}
+          className="video-player"
+        />
+      </div>
+
+      {/* 🎁 NEXT BUTTON (ONLY AFTER ALL VIDEOS) */}
+      {videosDone && (
         <button className="next-btn" onClick={onNext}>
           Move to Next Page 💖
         </button>
       )}
 
-      {/* 🧪 TEST BUTTON (ALWAYS VISIBLE) */}
-      <button
-        style={{
-          marginTop: "10px",
-          background: "gray",
-          color: "white",
-          padding: "10px 15px",
-          borderRadius: "8px"
-        }}
-        onClick={onNext}
-      >
-        Skip to Page 4 (Test)
-      </button>
     </div>
   );
 }

@@ -1,0 +1,34 @@
+.photo-frame-container {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* frame */
+.photo-frame {
+  position: absolute;
+  width: 65px;
+  height: 65px;
+  background: black;
+  border-radius: 6px;
+  overflow: hidden;
+
+  transform: rotate(var(--r));
+  animation: float 3.5s ease-in-out infinite;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+/* image */
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* floating animation */
+@keyframes float {
+  0% { transform: translateY(0px) rotate(var(--r)); }
+  50% { transform: translateY(-15px) rotate(calc(var(--r) + 2deg)); }
+  100% { transform: translateY(0px) rotate(var(--r)); }
+}
