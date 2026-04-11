@@ -9,7 +9,7 @@ function Page2({ onNext }) {
 
   const audioRef = useRef(null);
 
-  // 🎵 Play music when page opens
+  // 🎵 MUSIC
   useEffect(() => {
     audioRef.current = new Audio("/celebrate.mp3");
     audioRef.current.loop = true;
@@ -24,7 +24,7 @@ function Page2({ onNext }) {
     };
   }, []);
 
-  // 🎞️ Generate random photos ON PAGE LOAD
+  // 🎞️ RANDOM PHOTOS
   useEffect(() => {
     const leftPhotos = Array.from({ length: 3 }).map(() => ({
       side: "left",
@@ -44,7 +44,7 @@ function Page2({ onNext }) {
   return (
     <div className="page lights-on">
 
-      {/* 🎞️ PHOTO FRAMES (VISIBLE ONLY BEFORE CLICK) */}
+      {/* 🎞️ PHOTO FRAMES */}
       {showPhotos && (
         <div className="cinematic-scene">
 
@@ -66,55 +66,39 @@ function Page2({ onNext }) {
         </div>
       )}
 
-      {/* 🎀 Step 1: Decorate button */}
+      {/* 🎀 BUTTON 1 */}
       {!decorated && (
-        <div className="panda-container">
+        <div className="center-Button-Decor">
+          <div className="panda-wrapper">
 
-          <img
-            src="/images/photo-bg.jpeg"
-            alt="background"
-            className="bg-image"
-          />
+            <img
+              src="/images/panda.png"
+              alt="panda"
+              className="panda-img"
+            />
 
-          <div className="center-Button-Decor">
-
-            <div className="panda-wrapper">
-
-              <img
-                src="/images/panda.png"
-                alt="panda"
-                className="panda-img"
-              />
-
-              <button
-                className="romantic-btn"
-                onClick={() => {
-                  setDecorated(true);
-                  setShowPhotos(false); // 🎯 hide photos on click
-                }}
-              >
-                Let's Decorate Party 🎀
-              </button>
-
-            </div>
+            <button
+              className="romantic-btn"
+              onClick={() => {
+                setDecorated(true);
+                setShowPhotos(false);
+              }}
+            >
+              Let's Decorate Party 🎀
+            </button>
 
           </div>
-
         </div>
       )}
 
-      {/* 🎭 Step 2: Curtain */}
+      {/* 🎭 CURTAIN */}
       {decorated && (
         <div className="curtain-wrapper">
-          <img
-            src="/images/lights.png"
-            alt="Curtain"
-            className="curtain-img"
-          />
+          <img src="/images/lights.png" alt="Curtain" className="curtain-img" />
         </div>
       )}
 
-      {/* 🎂 Add Cake button */}
+      {/* 🎂 BUTTON 2 */}
       {decorated && !cakeAdded && (
         <div className="center-container">
           <button
@@ -129,15 +113,11 @@ function Page2({ onNext }) {
       {/* 🎂 GIF */}
       {cakeAdded && (
         <div className="cake-on-curtain">
-          <img
-            src="/images/wishes.gif"
-            alt="Cake"
-            className="cake-gif"
-          />
+          <img src="/images/wishes.gif" alt="Cake" className="cake-gif" />
         </div>
       )}
 
-      {/* 🎁 NEXT BUTTON */}
+      {/* 🎁 NEXT */}
       {cakeAdded && (
         <div className="center-container">
           <button className="romantic-btn" onClick={onNext}>

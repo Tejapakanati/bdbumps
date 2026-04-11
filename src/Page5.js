@@ -89,7 +89,7 @@ function LetterPage({ onNext }) {
 
           {typingDone && (
             <button className="romantic-btn" onClick={onNext}>
-              Next Surprise 💖
+              Final
             </button>
           )}
 

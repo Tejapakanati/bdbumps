@@ -4,8 +4,8 @@ import "./Page1.css";
 function Page1({ setPage }) {
   const [progress, setProgress] = useState(0);
   const [message, setMessage] = useState("");
+  const [completed, setCompleted] = useState(false);
 
-  // 🎵 audio reference (public folder)
   const audioRef = useRef(null);
 
   // ⏳ loader
@@ -16,26 +16,27 @@ function Page1({ setPage }) {
       }, 40);
 
       return () => clearTimeout(timer);
+    } else {
+      setCompleted(true);
     }
   }, [progress]);
 
   // 🎵 initialize audio once
   useEffect(() => {
     audioRef.current = new Audio("/bg-music.mp3");
-    audioRef.current.loop = false;
+    audioRef.current.loop = true;
+    audioRef.current.volume = 0.5;
   }, []);
 
-  // 🎵 control music based on progress
+  // 🎵 play music ONLY while loading
   useEffect(() => {
     if (!audioRef.current) return;
 
     if (progress > 0 && progress < 100) {
-      audioRef.current.play().catch(() => {
-        // autoplay blocked, will play on user click
-      });
+      audioRef.current.play().catch(() => {});
     }
 
-    if (progress === 100) {
+    if (progress >= 100) {
       audioRef.current.pause();
       audioRef.current.currentTime = 0;
     }
@@ -56,14 +57,10 @@ function Page1({ setPage }) {
     }
   }, [progress]);
 
-  // 🎯 page change + fallback audio play
+  // 🎯 safe click handler
   const handleClick = () => {
-    // fallback for autoplay restriction
-    audioRef.current?.play().catch(() => {});
-
-    if (progress === 100) {
-      setPage(2);
-    }
+    if (!completed) return; // ❌ block until finished
+    if (setPage) setPage(2);
   };
 
   return (
