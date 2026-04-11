@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from "react";
-import "./Page3.css";
+import "./Page4.css";
 
-function Page3({onNext},setPage) {
+function Page3({ onNext }) {
   const quotes = useMemo(() => [
     "I know I made mistakes...",
     "Maybe I hurt you...",
@@ -41,24 +41,21 @@ function Page3({onNext},setPage) {
 
   return (
     <div className="page3">
-      <h1 className="sorry-title">I’m Sorry 💖</h1>
+      <div className="sorry-container">
+        <h1 className="sorry-title">I’m Sorry 💖</h1>
 
-      {completedQuotes.map((q, i) => (
-        <p key={i} className="quote">{q}</p>
-      ))}
+        {completedQuotes.map((q, i) => (
+          <p key={i} className="quote">{q}</p>
+        ))}
 
-      {quoteIndex < quotes.length && (
-        <p className="typing">
-          {text}
-          <span className="cursor">|</span>
-        </p>
-      )}
+        {quoteIndex < quotes.length && (
+          <p className="typing">
+            {text}
+            <span className="cursor">|</span>
+          </p>
+        )}
 
-      {quoteIndex === quotes.length && (
-        <button onClick={onNext}>
-          Continue 💖
-        </button>
-      )}
+      </div>
     </div>
   );
 }

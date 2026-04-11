@@ -1,22 +1,99 @@
-.page2 {
+.page {
   height: 100vh;
-  text-align: center;
-  padding-top: 100px;
   transition: all 0.5s ease;
 }
 
-/* BEFORE LIGHTS */
-.dark {
-  background: #2c2c2c;
-  color: #888;
+/* ligts on */
+
+/* Center the button */
+.center-container {
+  position: fixed;
+  bottom: 10vh;
+  left: 50%;
+  transform: translateX(-50%);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
-/* AFTER LIGHTS */
-.bright {
-  background: #ffe6f0;
-  color: #ff1493;
+/* Button style */
+.romantic-btn {
+  font-family: "Lucida Console", "Courier New", monospace;
+  font-size: 10px;
+  padding: 5px 10px;
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
+  color: rgb(243, 97, 6);
+  border: 2px solid white;
+  background: transparent;
+  
+  /* Glow effect */
+  box-shadow: 0 0 15px rgba(212, 26, 60, 0.21),
+              0 0 30px rgba(176, 32, 63, 0.4);
+
+  /* Smooth animation */
+  transition: all 0.3s ease;
+  animation: pulseGlow 2s infinite;
 }
 
+/* Hover gesture */
+.romantic-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 25px rgba(237, 120, 142, 0.9),
+              0 0 50px rgba(224, 130, 147, 0.7);
+}
+
+/* Click effect */
+.romantic-btn:active {
+  transform: scale(0.95);
+}
+
+/* Soft pulsing glow */
+@keyframes pulseGlow {
+  0% {
+    box-shadow: 0 0 10px rgba(255, 77, 109, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(255, 77, 109, 0.9);
+  }
+  100% {
+    box-shadow: 0 0 10px rgba(255, 77, 109, 0.5);
+  }
+}
+
+.lights-off {
+  background: black;
+}
+
+.curtain-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.curtain-img {
+  width: 100%;
+  max-width: 900px;
+}
+
+.cake-on-curtain {
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+}
+
+.cake-gif {
+  width: 250px;
+  max-width: 250px;
+  height: auto;
+  display: block;
+  top: 65%;
+}
 .decorations {
   font-size: 24px;
   margin-top: 20px;
@@ -41,18 +118,6 @@
   padding-top: 100px;
   transition: all 0.6s ease;
   font-family: 'Segoe UI', sans-serif;
-}
-
-/* DARK MODE (before lights) */
-.dark {
-  background: #2c2c2c;
-  color: #777;
-}
-
-/* BRIGHT MODE (after lights) */
-.bright {
-  background: linear-gradient(to right, #ffe6f0, #ffd1dc);
-  color: #ff1493;
 }
 
 /* BUTTON STYLE */
@@ -114,3 +179,115 @@ button:hover {
     transform: translateY(-15px);
   }
 }
+
+/* curtains */
+/* Curtain full screen */
+.curtain-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Image fit */
+.curtain-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px; /* moves down */
+}
+
+.curtain-img {
+  width: 80%;
+  max-width: 700px;
+  height: auto;
+}
+.curtain-wrapper img {
+  width: 100%;
+  height: 100%;
+  transform: scale(1.2); 
+  
+  margin-top: 20px; /* fills screen perfectly */
+}
+
+
+/* Button on top */
+.center-container,
+.lights-btn {
+  position: fixed;
+  bottom: 10vh;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 999; /* 🔥 VERY IMPORTANT */
+}
+
+.image-container {
+  position: fixed;   /* 🔥 ADD THIS */
+  top: 0;
+  left: 0;
+  z-index: 5;        /* 🔥 HIGHER THAN CURTAIN */
+}
+/* curtains */
+
+.center-Button-Decor{
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 100%;
+}
+/* dolby animation */
+/* Fullscreen intro */
+.intro-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+/* Dolby-style text */
+.intro-text {
+  font-size: 60px;
+  color: white;
+  letter-spacing: 20px;
+  opacity: 0;
+  transform: scale(0.5);
+  animation: dolbyIntro 3s ease forwards;
+}
+
+/* Animation */
+@keyframes dolbyIntro {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+    letter-spacing: 30px;
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+    letter-spacing: 15px;
+    text-shadow: 0 0 25px white;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    letter-spacing: 10px;
+  }
+}
+/* dolby animation */
+
+/* decorate button animation */

@@ -2,55 +2,68 @@ import { useState } from "react";
 import "./Page2.css";
 
 function Page2({ onNext }) {
-  const [lightsOn, setLightsOn] = useState(false);
   const [decorated, setDecorated] = useState(false);
   const [cakeAdded, setCakeAdded] = useState(false);
-  const [cakeCut, setCakeCut] = useState(false);
 
   return (
-    <div className={`page2 ${lightsOn ? "bright" : "dark"}`}>
-      <h1>Happy Birthday 💖</h1>
-
-      {!lightsOn && (
-        <button onClick={() => setLightsOn(true)}>
-          Turn on Lights 💡
-        </button>
-      )}
-
-      {lightsOn && !decorated && (
-        <button onClick={() => setDecorated(true)}>
-          Decorate 🎀
-        </button>
-      )}
-
-      {decorated && !cakeAdded && (
-        <button onClick={() => setCakeAdded(true)}>
-          Add Cake 🎂
-        </button>
-      )}
-
-      {cakeAdded && !cakeCut && (
-        <button onClick={() => setCakeCut(true)}>
-          Cut Cake 🔪
-        </button>
-      )}
-
-      {decorated && (
-        <div className="decorations">
-          🎈 🎈 🎈 HAPPY BIRTHDAY 🎉 🎈 🎈 🎈
+    <div className="page lights-on">
+      
+      {/* 🎀 Step 1: Decorate button */}
+      {!decorated && (
+        <div className="center-Button-Decor">
+          <button
+            className="romantic-btn"
+            onClick={() => setDecorated(true)}
+          >
+            Let's Decorate Birthday Party 🎀
+          </button>
         </div>
       )}
 
-      {cakeAdded && <div className="cake">🎂</div>}
+      {/* 🎭 Step 2: Curtain */}
+      {decorated && (
+        <div className="curtain-wrapper">
+          <img
+            src="/images/lights.png"
+            alt="Curtain"
+            className="curtain-img"
+          />
 
-      {cakeCut && (
-        <>
-          <h2 className="celebrate">🎊 Yay! Cake Cut! 🎊</h2>
+          
 
-          <button onClick={onNext}>
-            Go to Next Page 💖
+          {/* 🎂 GIF after Add Cake */}
+          {cakeAdded && (
+            <div className="cake-on-curtain">
+              <img
+                src="/images/wishes.gif"
+                alt="Cake"
+                className="cake-gif"
+              />
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* 🎂 Add Cake button */}
+      {decorated && !cakeAdded && (
+        <div className="center-container">
+          <button
+            className="romantic-btn"
+            onClick={() => setCakeAdded(true)}
+          >
+            ClickMe
           </button>
-        </>
+        </div>
+      )}
+
+      {/* 🎁 Surprise button after Add Cake */}
+      {cakeAdded && (
+        <div className="center-container">
+          <button className="romantic-btn" onClick={onNext}>
+            ClickMe 
+            I Will show you surprise 🎁
+          </button>
+        </div>
       )}
     </div>
   );
