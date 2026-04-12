@@ -23,7 +23,7 @@ function Page3({ onNext }) {
 
   // 🎵 MUSIC START
   useEffect(() => {
-    const audio = new Audio("/sorry_YwccHZSz.mp3");
+    const audio = new Audio("/sorry.mp3");
     audio.loop = true;
     audio.volume = 0.6;
 
