@@ -4,8 +4,6 @@ import "./Page2.css";
 function Page2({ onNext }) {
   const [decorated, setDecorated] = useState(false);
   const [cakeAdded, setCakeAdded] = useState(false);
-  const [photos, setPhotos] = useState([]);
-  const [showPhotos, setShowPhotos] = useState(true);
 
   const audioRef = useRef(null);
 
@@ -19,47 +17,9 @@ function Page2({ onNext }) {
     return () => audioRef.current?.pause();
   }, []);
 
-  // 🎞️ PHOTOS
-  useEffect(() => {
-    const leftPhotos = Array.from({ length: 3 }).map(() => ({
-      side: "left",
-      top: Math.random() * 70 + 10,
-      left: Math.random() * 15 + 5,
-    }));
-
-    const rightPhotos = Array.from({ length: 3 }).map(() => ({
-      side: "right",
-      top: Math.random() * 70 + 10,
-      right: Math.random() * 15 + 5,
-    }));
-
-    setPhotos([...leftPhotos, ...rightPhotos]);
-  }, []);
-
   return (
     <div className="page2-wrapper">
-
       <div className="page2-card">
-
-        {/* 🎞️ floating photos */}
-        {showPhotos && (
-          <div className="cinematic-scene">
-            <div className="center-frame"></div>
-
-            {photos.map((p, i) => (
-              <div
-                key={i}
-                className="photo"
-                style={{
-                  top: `${p.top}%`,
-                  left: p.side === "left" ? `${p.left}%` : "auto",
-                  right: p.side === "right" ? `${p.right}%` : "auto",
-                  animationDelay: `${Math.random()}s`,
-                }}
-              />
-            ))}
-          </div>
-        )}
 
         {/* 🎀 STEP 1 */}
         {!decorated && (
@@ -68,10 +28,7 @@ function Page2({ onNext }) {
 
             <button
               className="next-btn"
-              onClick={() => {
-                setDecorated(true);
-                setShowPhotos(false);
-              }}
+              onClick={() => setDecorated(true)}
             >
               Let's Decorate Party 🎀
             </button>
@@ -79,32 +36,29 @@ function Page2({ onNext }) {
         )}
 
         {/* 🎭 STEP 2 */}
-        {decorated && !cakeAdded && (
-          <>
-            <div className="curtain-wrapper">
-              <img src="/images/lights.png" className="lights-img" alt="lights" />
-            </div>
+        {decorated && (
+          <div className="curtain-wrapper">
+            <img src="/images/lights.png" className="curtain-img" alt="lights" />
 
-            <button
-              className="next-btn"
-              onClick={() => setCakeAdded(true)}
-            >
-              Click Me
-            </button>
-          </>
+            {cakeAdded && (
+              <div className="cake-overlay">
+                <img src="/images/wishes.gif" className="cake-gif" alt="wishes" />
+              </div>
+            )}
+          </div>
         )}
 
-        {/* 🎂 STEP 3 */}
-        {cakeAdded && (
-          <>
-            <div className="cake-on-curtain">
-              <img src="/images/wishes.gif" className="cake-gif" alt="wishes" />
-            </div>
+        {/* 🎂 STEP BUTTONS */}
+        {decorated && !cakeAdded && (
+          <button className="next-btn" onClick={() => setCakeAdded(true)}>
+            Click Me
+          </button>
+        )}
 
-            <button className="next-btn" onClick={onNext}>
-              Click Me I Will Show Surprise 🎁
-            </button>
-          </>
+        {cakeAdded && (
+          <button className="next-btn" onClick={onNext}>
+            Click Me I Will Show Surprise 🎁
+          </button>
         )}
 
       </div>
