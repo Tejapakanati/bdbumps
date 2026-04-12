@@ -21,14 +21,14 @@ function Page1({ setPage }) {
     }
   }, [progress]);
 
-  // 🎵 initialize audio once
+  // 🎵 audio setup
   useEffect(() => {
     audioRef.current = new Audio("/bg-music.mp3");
     audioRef.current.loop = true;
     audioRef.current.volume = 0.5;
   }, []);
 
-  // 🎵 play music ONLY while loading
+  // 🎵 play / stop music
   useEffect(() => {
     if (!audioRef.current) return;
 
@@ -57,34 +57,35 @@ function Page1({ setPage }) {
     }
   }, [progress]);
 
-  // 🎯 safe click handler
   const handleClick = () => {
-    if (!completed) return; // ❌ block until finished
+    if (!completed) return;
     if (setPage) setPage(2);
   };
 
   return (
-    <div className="page1" onClick={handleClick}>
-      {/* 🌌 Background Effects */}
-      <div className="stars"></div>
-      <div className="particles"></div>
+    <div className="page-wrapper">
+      <div className="page1" onClick={handleClick}>
+        {/* 🌌 Effects */}
+        <div className="stars"></div>
+        <div className="particles"></div>
 
-      {/* 💖 Content */}
-      <div className="content">
-        <h2 className="message">{message}</h2>
+        {/* 💖 Content */}
+        <div className="content">
+          <h2 className="message">{message}</h2>
 
-        <div className="percentage">{progress}%</div>
+          <div className="percentage">{progress}%</div>
 
-        <div className="progress-bar">
-          <div
-            className="progress-fill"
-            style={{
-              width: `${progress}%`,
-              background: `linear-gradient(to right, #c084fc, ${
-                progress > 70 ? "#ff6b6b" : "#f472b6"
-              })`,
-            }}
-          />
+          <div className="progress-bar">
+            <div
+              className="progress-fill"
+              style={{
+                width: `${progress}%`,
+                background: `linear-gradient(to right, #c084fc, ${
+                  progress > 70 ? "#ff6b6b" : "#f472b6"
+                })`,
+              }}
+            />
+          </div>
         </div>
       </div>
     </div>

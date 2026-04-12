@@ -2,16 +2,27 @@
 html, body {
   margin: 0;
   padding: 0;
-  overflow-x: hidden;
+  height: 100%;
+  overflow: hidden;
+  font-family: sans-serif;
 }
 
-/* 🌌 Main Page */
-.page1 {
-  min-height: 50vh;
-  margin: 0;
-  padding: 0;
-  overflow-x: hidden;
+/* 🧱 Center Wrapper */
+.page-wrapper {
+  height: 100vh;
   width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #0a0a2a;
+}
+
+/* 🌌 CARD (NOT FULL SCREEN) */
+.page1 {
+  width: 80%;
+  max-width: 600px;
+  min-height: 450px;
+
   position: relative;
   overflow: hidden;
 
@@ -29,7 +40,10 @@ html, body {
   );
 
   color: white;
-  font-family: sans-serif;
+
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+
   cursor: pointer;
 }
 
@@ -61,7 +75,6 @@ html, body {
   background: rgba(255, 255, 255, 0.2);
   border-radius: 10px;
   overflow: hidden;
-  margin: auto;
 }
 
 .progress-fill {
@@ -70,7 +83,7 @@ html, body {
   transition: width 0.2s ease;
 }
 
-/* 🌟 STARS */
+/* 🌟 Stars */
 .stars::before,
 .stars::after {
   content: "";
@@ -88,7 +101,7 @@ html, body {
   animation-duration: 120s;
 }
 
-/* ✨ PARTICLES */
+/* ✨ Particles */
 .particles::before {
   content: "";
   position: absolute;
@@ -100,57 +113,13 @@ html, body {
   opacity: 0.3;
 }
 
-/* 🌟 Floating Orbs */
-.page1::before,
-.page1::after {
-  content: "";
-  position: absolute;
-  width: 300px;
-  height: 300px;
-  background: radial-gradient(circle, rgba(255,255,255,0.25), transparent 60%);
-  border-radius: 50%;
-  animation: floatOrbs 8s infinite ease-in-out;
-  filter: blur(10px);
-  z-index: 1;
-}
-
-.page1::before {
-  top: 10%;
-  left: 10%;
-}
-
-.page1::after {
-  bottom: 10%;
-  right: 10%;
-  animation-delay: 3s;
-}
-
 /* 🎬 Animations */
 @keyframes moveStars {
-  from {
-    transform: translateY(0);
-  }
-  to {
-    transform: translateY(-100px);
-  }
+  from { transform: translateY(0); }
+  to { transform: translateY(-100px); }
 }
 
 @keyframes floatParticles {
-  0% {
-    transform: translateY(100px);
-  }
-  100% {
-    transform: translateY(-100px);
-  }
-}
-
-@keyframes floatOrbs {
-  0%, 100% {
-    transform: translateY(0px) scale(1);
-    opacity: 0.5;
-  }
-  50% {
-    transform: translateY(-30px) scale(1.2);
-    opacity: 0.8;
-  }
+  0% { transform: translateY(100px); }
+  100% { transform: translateY(-100px); }
 }
