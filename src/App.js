@@ -14,6 +14,7 @@ function App() {
       {page === 1 && <Page1 setPage={setPage} />}
       {page === 2 && <Page2 onNext={() => setPage(3)} />}
       {page === 3 && <Page3 onNext={() => setPage(5)} />}
+      
       {page === 4 && <Page4 onNext={() => setPage(1)} />}
       {page === 5 && <Page5 onNext={() => setPage(4)} />}
     </div>

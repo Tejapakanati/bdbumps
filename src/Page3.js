@@ -38,6 +38,10 @@ function Page3({ onNext }) {
       setVideoIndex((prev) => prev + 1);
     } else {
       setVideosDone(true);
+      if (audioRef.current) {
+          audioRef.current.pause();
+          audioRef.current.currentTime = 0;
+    }
     }
   };
 

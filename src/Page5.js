@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import "./Page5.css";
 
 const fullText = `
-Dear
+Dear Papa
 You carry a kind of sweetness that doesn't shout for attention.
 It simply exists, quietly touching every person lucky enough to be in your orbit.
 
@@ -35,6 +35,10 @@ function LetterPage({ onNext }) {
 
     audio.play().catch(() => {
       console.log("Autoplay blocked - waiting for user interaction");
+      if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
+    }
     });
 
     return () => {
