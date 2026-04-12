@@ -1,5 +1,6 @@
 .page3 {
-  min-height: 100vh;
+  margin: auto;
+  min-height: 50vh;
   display: flex;
   justify-content: center;
   align-items: center;
