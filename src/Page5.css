@@ -1,12 +1,24 @@
 
 /* PAGE BACKGROUND */
-.letter-page {
-  height: 50vh;
+.page5-wrapper {
+  height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
   background: radial-gradient(circle, #85777c, #bbe7cc);
-  font-family: Arial, sans-serif;
+}
+
+.page5-card {
+  width: 85%;
+  max-width: 650px;
+  min-height: 500px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border-radius: 20px;
+   overflow-y: auto; 
 }
 
 /* CONTAINER */

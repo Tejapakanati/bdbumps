@@ -1,11 +1,22 @@
-.page3 {
-  margin: auto;
-  min-height: 50vh;
+.page4-wrapper {
+  height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
   background: #111;
-  padding: 20px;
+}
+
+.page4-card {
+  width: 85%;
+  max-width: 650px;
+  min-height: 500px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border-radius: 20px;
+  overflow: hidden;
 }
 
 .sorry-container {
@@ -92,3 +103,5 @@
   50% { transform: translateY(-15px) scale(1.02); }
   100% { transform: translateY(0px) scale(1); }
 }
+
+/* 🌍 CENTER WRAPPER */

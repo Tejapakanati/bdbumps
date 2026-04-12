@@ -86,9 +86,9 @@ function Page3({ onNext }) {
   }, [charIndex, quoteIndex, quotes, finished]);
 
   return (
-    <div className="page3">
+  <div className="page4-wrapper">
+    <div className="page4-card">
 
-      {/* 💖 AFTER COMPLETION SCREEN */}
       {showBirthday ? (
         <div className="birthday-screen">
           <h1>💖 Happy Birthday 💖</h1>
@@ -113,6 +113,8 @@ function Page3({ onNext }) {
       )}
 
     </div>
+  </div>
+
   );
 }
 

@@ -1,424 +1,124 @@
-.page {
-  height: 50vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: auto;
-  transition: all 0.5s ease;
-}
-
-/* ligts on */
-
-/* Center the button */
-.center-container {
-  position: fixed;
-  bottom: 10vh;
-  left: 50%;
-  transform: translateX(-50%);
-
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: relative;
-  z-index: 10; /* 👈 ABOVE photos */
-
-}
-
-/* Button style */
-.romantic-btn {
-  font-family: "Lucida Console", "Courier New", monospace;
-
-  /* 👇 CHANGE BUTTON SIZE HERE */
-  font-size: 12px;        /* ⬅️ TEXT SIZE (increase/decrease this) */
-  padding: 5px 5px;      /* ⬅️ BUTTON SIZE (height + width control) */
-  width: 200px; 
-  border: 2px solid white;
-  border-radius: 20px;
-  cursor: pointer;
-
-  color: rgb(222, 195, 191);
-  background: transparent;
-
-  box-shadow: 0 0 15px rgba(212, 26, 60, 0.21),
-              0 0 30px rgba(176, 32, 63, 0.4);
-
-  transition: all 0.3s ease;
-  animation: pulseGlow 2s infinite;
-}
-
-/* Click effect */
-.romantic-btn:active {
-  transform: scale(0.95);
-}
-
-/* Soft pulsing glow */
-@keyframes pulseGlow {
-  0% {
-    box-shadow: 0 0 10px rgba(255, 77, 109, 0.5);
-  }
-  50% {
-    box-shadow: 0 0 30px rgba(255, 77, 109, 0.9);
-  }
-  100% {
-    box-shadow: 0 0 10px rgba(255, 77, 109, 0.5);
-  }
-}
-
-.lights-off {
-  background: black;
-}
-
-.curtain-wrapper {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.curtain-img {
-  width: 100%;
-  max-width: 900px;
-}
-
-.cake-on-curtain {
-  position: absolute;
-  top: 55%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 5;
-}
-
-.cake-gif {
-  width: 250px;
-  max-width: 250px;
-  height: auto;
-  display: block;
-  top: 65%;
-}
-.decorations {
-  font-size: 24px;
-  margin-top: 20px;
-  animation: pop 0.5s ease;
-}
-
-@keyframes pop {
-  from { transform: scale(0); }
-  to { transform: scale(1); }
-}
-
-.celebrate {
-  font-size: 30px;
-  margin-top: 20px;
-  color: #ff4d6d;
-}
-
-/* PAGE BACKGROUND */
-.page2 {
+/* 🌍 FULL CENTER WRAPPER */
+.page2-wrapper {
   height: 100vh;
-  text-align: center;
-  padding-top: 100px;
-  transition: all 0.6s ease;
-  font-family: 'Segoe UI', sans-serif;
-}
-
-/* BUTTON STYLE */
-button {
-  margin-top: 20px;
-  padding: 5px 5px;
-  border: none;
-  border-radius: 20px;
-  background: transparent;
-  color: white;
-  font-size: 16px;
-  cursor: pointer;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-  transition: 0.3s;
-}
-
-button:hover {
-  transform: scale(1.1);
-  background: transparent;
-}
-
-/* DECORATIONS */
-.decorations {
-  font-size: 26px;
-  margin-top: 30px;
-  animation: pop 0.5s ease;
-}
-
-/* CAKE */
-.cake {
-  font-size: 80px;
-  margin-top: 20px;
-  animation: bounce 1s infinite alternate;
-}
-
-/* FINAL MESSAGE */
-.celebrate {
-  font-size: 30px;
-  margin-top: 20px;
-  color: #ff4d6d;
-  animation: pop 0.5s ease;
-}
-
-/* ANIMATIONS */
-@keyframes pop {
-  from {
-    transform: scale(0);
-  }
-  to {
-    transform: scale(1);
-  }
-}
-
-@keyframes bounce {
-  from {
-    transform: translateY(0);
-  }
-  to {
-    transform: translateY(-15px);
-  }
-}
-
-/* curtains */
-/* Curtain full screen */
-.curtain-wrapper {
-  position: fixed;
-  top: 0;
-  left: 0;
   width: 100%;
-  height: 100%;
-  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #0a0a2a;
 }
 
-/* Image fit */
-.curtain-wrapper {
+/* 📦 CARD CONTAINER */
+.page2-card {
+  width: 85%;
+  max-width: 650px;
+  min-height: 500px;
+
   position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-top: 40px; 
-  margin-bottom: 40px;/* moves down */
-}
+  overflow: hidden;
 
-.curtain-img {
-  width: 80%;
-  max-width: 700px;
-  height: auto;
-}
-.curtain-wrapper img {
-  width: 100%;
-  height: 100%;
-  transform: scale(1.2); 
-  
-  margin-top: 20px; /* fills screen perfectly */
-}
-
-
-/* Button on top */
-.center-container,
-.lights-btn {
-  position: fixed;
-  bottom: 10vh;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 999; /* 🔥 VERY IMPORTANT */
-}
-
-.image-container {
-  position: fixed;   /* 🔥 ADD THIS */
-  top: 0;
-  left: 0;
-  z-index: 5;        /* 🔥 HIGHER THAN CURTAIN */
-}
-/* curtains */
-
-.center-Button-Decor{
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: transparent;
-
-  width: 100%;
-}
-/* dolby animation */
-/* Fullscreen intro */
-.intro-screen {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100vh;
-  background: black;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 999;
-}
-
-/* Dolby-style text */
-.intro-text {
-  font-size: 60px;
-  color: white;
-  letter-spacing: 20px;
-  opacity: 0;
-  transform: scale(0.5);
-  animation: dolbyIntro 3s ease forwards;
-}
-
-/* Animation */
-@keyframes dolbyIntro {
-  0% {
-    opacity: 0;
-    transform: scale(0.4);
-    letter-spacing: 30px;
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.2);
-    letter-spacing: 15px;
-    text-shadow: 0 0 25px white;
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-    letter-spacing: 10px;
-  }
-}
-/* panda animation */
-/* wrapper to stack panda + button */
-.panda-wrapper {
-  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
+
+  border-radius: 20px;
+  background: linear-gradient(135deg, #faf9fa, #fdfcfd, #fbfbfb);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+  color: white;
+  text-align: center;
 }
 
-/* 🐼 panda sitting on button */
-.panda-img {
-  width: 90px;
-  height: auto;
-  margin-bottom: -20px;  /* 👈 makes panda sit on button */
-  z-index: 2;
-  animation: none;
-}
-
-/* button stays under panda */
-.panda-wrapper .romantic-btn {
-  position: relative;
-  z-index: 1;
-}
-
-/* 🐼 cute bounce animation */
-@keyframes pandaBounce {
-  0% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
-  100% { transform: translateY(0); }
-}
-/* panda animation */
-
-/* panda conatiner */
+/* 🎀 PANDA */
 .panda-container {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-
-  gap: 15px;   /* space between panda and button */
+  gap: 15px;
 }
 
-/* panda styling */
 .panda-img {
-  width: 180px;
-  height: auto;
+  width: 140px;
+}
+
+/* 🎭 CURTAIN */
+.curtain-wrapper {
+  width: 100%;
+  height: 200px;
+  max-width: 400px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  overflow: visible;   /* ✅ IMPORTANT FIX */
+  margin: 10px 0;
+}
+
+.curtain-img {
+  width: 80%;
+  max-width: 100px;
+  max-height: 100px;
+  object-fit: contain;   /* ✅ prevents huge size */
+  height: 100%;
+
   object-fit: contain;
-
-  animation: none;
+  display: block;
 }
 
-/* soft floating animation */
-@keyframes floatPanda {
-  0%   { transform: translateY(0px); }
-  50%  { transform: translateY(-10px); }
-  100% { transform: translateY(0px); }
+/* 🎂 GIF */
+.cake-gif {
+  width: 200px;
 }
-/* panda conatiner */
 
-/* photo frames  */
-.cinematic-scene {
-  position: fixed;
-  inset: 0;
+/* 🔘 BUTTON */
+.next-btn {
+  padding: 10px 20px;
+  border-radius: 25px;
+  border: none;
+  cursor: pointer;
   background: white;
-  overflow: hidden;
-  z-index: 0; /* 👈 lowest layer */
-  pointer-events: none; /* 👈 IMPORTANT so it never blocks clicks */
+  color: black;
+  font-weight: bold;
+  transition: 0.3s;
 }
 
+.next-btn:hover {
+  transform: scale(1.05);
+}
+
+/* 🎞️ PHOTO SCENE */
+.cinematic-scene {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* center frame */
 .center-frame {
   position: absolute;
   left: 50%;
   top: 50%;
+  width: 180px;
+  height: 250px;
   transform: translate(-50%, -50%);
-  width: 220px;
-  height: 300px;
-  background: #d9d9d9;
+  background: rgba(255,255,255,0.2);
   border-radius: 10px;
 }
 
+/* floating photos */
 .photo {
   position: absolute;
-  width: 100px;
-  height: 100px;
+  width: 80px;
+  height: 80px;
   background: black;
   border-radius: 6px;
-  animation: float 3.5s ease-in-out infinite;
-}
-
-.photo::before {
-  content: "";
-  position: absolute;
-  width: 2px;
-  height: 40px;
-  background: #111;
-  top: -40px;
-  left: 50%;
-  transform: translateX(-50%);
+  animation: float 4s infinite ease-in-out;
 }
 
 @keyframes float {
-  0% { transform: translateY(0px) rotate(-2deg); }
-  50% { transform: translateY(-15px) rotate(2deg); }
-  100% { transform: translateY(0px) rotate(-2deg); }
-}
-
-/* photo frames  */
-
-.next-btn {
-  padding: 12px 24px;
-  font-size: 16px;
-  border: none;
-  border-radius: 25px;
-  background: #ff4d88;
-  color: white;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-}
-
-/* ✨ Hover effect */
-.next-btn:hover {
-  background: #ff1f6d;
-  transform: scale(1.02);
-  box-shadow: 0 6px 15px rgba(0,0,0,0.3);
-}
-
-/* Click effect (optional) */
-.next-btn:active {
-  transform: scale(0.95);
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0); }
 }

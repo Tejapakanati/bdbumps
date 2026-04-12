@@ -63,8 +63,8 @@ function LetterPage({ onNext }) {
   }, [open]);
 
   return (
-    <div className="letter-page">
-
+    <div className="page5-wrapper">
+      <div className="page5-card">
       {!open ? (
         <div className="container">
 
@@ -95,7 +95,7 @@ function LetterPage({ onNext }) {
 
         </div>
       )}
-
+    </div>
     </div>
   );
 }

@@ -15,16 +15,11 @@ function Page2({ onNext }) {
     audioRef.current.loop = true;
     audioRef.current.volume = 0.5;
 
-    audioRef.current.play().catch(() => {
-      console.log("Autoplay blocked");
-    });
-
-    return () => {
-      audioRef.current.pause();
-    };
+    audioRef.current.play().catch(() => {});
+    return () => audioRef.current?.pause();
   }, []);
 
-  // 🎞️ RANDOM PHOTOS
+  // 🎞️ PHOTOS
   useEffect(() => {
     const leftPhotos = Array.from({ length: 3 }).map(() => ({
       side: "left",
@@ -42,40 +37,34 @@ function Page2({ onNext }) {
   }, []);
 
   return (
-    <div className="page lights-on">
+    <div className="page2-wrapper">
 
-      {/* 🎞️ PHOTO FRAMES */}
-      {showPhotos && (
-        <div className="cinematic-scene">
+      <div className="page2-card">
 
-          <div className="center-frame"></div>
+        {/* 🎞️ floating photos */}
+        {showPhotos && (
+          <div className="cinematic-scene">
+            <div className="center-frame"></div>
 
-          {photos.map((p, i) => (
-            <div
-              key={i}
-              className="photo"
-              style={{
-                top: `${p.top}%`,
-                left: p.side === "left" ? `${p.left}%` : "auto",
-                right: p.side === "right" ? `${p.right}%` : "auto",
-                animationDelay: `${Math.random()}s`,
-              }}
-            />
-          ))}
+            {photos.map((p, i) => (
+              <div
+                key={i}
+                className="photo"
+                style={{
+                  top: `${p.top}%`,
+                  left: p.side === "left" ? `${p.left}%` : "auto",
+                  right: p.side === "right" ? `${p.right}%` : "auto",
+                  animationDelay: `${Math.random()}s`,
+                }}
+              />
+            ))}
+          </div>
+        )}
 
-        </div>
-      )}
-
-      {/* 🎀 BUTTON 1 */}
-      {!decorated && (
-        <div className="center-Button-Decor">
-          <div className="panda-wrapper">
-
-            <img
-              src="/images/panda.png"
-              alt="panda"
-              className="panda-img"
-            />
+        {/* 🎀 STEP 1 */}
+        {!decorated && (
+          <div className="panda-container">
+            <img src="/images/panda.png" className="panda-img" alt="panda" />
 
             <button
               className="next-btn"
@@ -86,46 +75,39 @@ function Page2({ onNext }) {
             >
               Let's Decorate Party 🎀
             </button>
-
           </div>
-        </div>
-      )}
+        )}
 
-      {/* 🎭 CURTAIN */}
-      {decorated && (
-        <div className="curtain-wrapper">
-          <img src="/images/lights.png" alt="Curtain" className="curtain-img" />
-        </div>
-      )}
+        {/* 🎭 STEP 2 */}
+        {decorated && !cakeAdded && (
+          <>
+            <div className="curtain-wrapper">
+              <img src="/images/lights.png" className="lights-img" alt="lights" />
+            </div>
 
-      {/* 🎂 BUTTON 2 */}
-      {decorated && !cakeAdded && (
-        <div className="center-container">
-          <button
-            className="next-btn"
-            onClick={() => setCakeAdded(true)}
-          >
-            ClickMe
-          </button>
-        </div>
-      )}
+            <button
+              className="next-btn"
+              onClick={() => setCakeAdded(true)}
+            >
+              Click Me
+            </button>
+          </>
+        )}
 
-      {/* 🎂 GIF */}
-      {cakeAdded && (
-        <div className="cake-on-curtain">
-          <img src="/images/wishes.gif" alt="Cake" className="cake-gif" />
-        </div>
-      )}
+        {/* 🎂 STEP 3 */}
+        {cakeAdded && (
+          <>
+            <div className="cake-on-curtain">
+              <img src="/images/wishes.gif" className="cake-gif" alt="wishes" />
+            </div>
 
-      {/* 🎁 NEXT */}
-      {cakeAdded && (
-        <div className="center-container">
-          <button className="next-btn" onClick={onNext}>
-            ClickMe I Will show you surprise 🎁
-          </button>
-        </div>
-      )}
+            <button className="next-btn" onClick={onNext}>
+              Click Me I Will Show Surprise 🎁
+            </button>
+          </>
+        )}
 
+      </div>
     </div>
   );
 }

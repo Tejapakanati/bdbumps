@@ -24,10 +24,7 @@ function Page3({ onNext }) {
     audio.volume = 0.3;
 
     audioRef.current = audio;
-
-    audio.play().catch(() => {
-      console.log("Audio blocked");
-    });
+    audio.play().catch(() => {});
 
     return () => {
       audio.pause();
@@ -35,39 +32,39 @@ function Page3({ onNext }) {
     };
   }, []);
 
-  // 🎬 NEXT VIDEO ON END
+  // 🎬 NEXT VIDEO
   const handleVideoEnd = () => {
     if (videoIndex < videos.length - 1) {
       setVideoIndex((prev) => prev + 1);
     } else {
-      setVideosDone(true); // 🎯 SHOW BUTTON AFTER ALL VIDEOS
+      setVideosDone(true);
     }
   };
 
   return (
-    <div className="page3">
+    <div className="page3-wrapper">
+      <div className="page3-card">
 
-      <h1 className="special-title">💖 Special Wishes 💖</h1>
+        <h1 className="special-title">💖 Special Wishes 💖</h1>
 
-      {/* 🎬 VIDEO PLAYER */}
-      <div className="video-container">
-        <video
-          key={videoIndex}
-          src={videos[videoIndex]}
-          autoPlay
-          controls
-          onEnded={handleVideoEnd}
-          className="video-player"
-        />
+        <div className="video-container">
+          <video
+            key={videoIndex}
+            src={videos[videoIndex]}
+            autoPlay
+            controls
+            onEnded={handleVideoEnd}
+            className="video-player"
+          />
+        </div>
+
+        {videosDone && (
+          <button className="next-btn" onClick={onNext}>
+            Click Me 💖
+          </button>
+        )}
+
       </div>
-
-      {/* 🎁 NEXT BUTTON (ONLY AFTER ALL VIDEOS) */}
-      {videosDone && (
-        <button className="next-btn" onClick={onNext}>
-          ClickMe 💖
-        </button>
-      )}
-
     </div>
   );
 }
